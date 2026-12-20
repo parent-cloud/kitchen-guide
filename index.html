@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>民族國小家長會｜監廚陪同者行前小幫手</title>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --card: #ffffff;
+      --primary: #2e6f5e;
+      --primary-dark: #235548;
+      --primary-soft: #eaf4f0;
+      --accent: #d97706;
+      --accent-soft: #fef5e7;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e7e5e0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2e6f5e 0%, #3d8b76 100%);
+      color: #fff;
+      padding: 32px 20px 36px;
+      text-align: center;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      opacity: 0.92;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: -20px;
+      margin-bottom: 20px;
+    }
+
+    .highlight-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .highlight-item .icon {
+      font-size: 22px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .highlight-item .label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.35;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timeline {
+      list-style: none;
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--primary-soft);
+    }
+
+    .timeline li {
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .timeline li:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -21px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--primary-soft);
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .info-banner {
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--primary-dark);
+      margin-top: 14px;
+      line-height: 1.65;
+    }
+
+    .info-banner strong {
+      color: #194238;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      margin-bottom: 10px;
+    }
+
+    .checklist li:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #fafaf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14.5px;
+      transition: background 0.15s ease;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .check-label input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .notice-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #7c3f00;
+      margin-top: 14px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15.5px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      text-align: center;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(46, 111, 94, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #cce3da;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .faq-item:first-of-type {
+      padding-top: 0;
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-item summary {
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .faq-item summary::after {
+      content: "＋";
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "－";
+    }
+
+    .faq-answer {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 24px;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="badge">民族國小家長會 · 115 學年度</span>
+    <h1>監廚陪同者行前小幫手</h1>
+    <p>感謝您撥冗參與 12 月份營養午餐監廚與試菜，出發前請快速確認以下流程與注意事項。</p>
+  </header>
+
+  <main class="container">
+    <section class="highlights" aria-label="重點提醒">
+      <div class="highlight-item">
+        <span class="icon">🥢</span>
+        <span class="label">請自備<br />環保餐具</span>
+      </div>
+      <div class="highlight-item">
+        <span class="icon">📍</span>
+        <span class="label">三樓教研室<br />12:00 試菜</span>
+      </div>
+      <div class="highlight-item">
+        <span class="icon">🍽️</span>
+        <span class="label">試菜費用<br />家長會負擔</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">📅 當天流程時間軸</h2>
+      <ol class="timeline">
+        <li>
+          <div class="step-title">1. 行前與當日監廚者聯繫</div>
+          <div class="step-desc">請配合原定監廚者的時間安排，出發前先確認集合時間與地點（詳見 LINE 群組或私訊通知）。</div>
+        </li>
+        <li>
+          <div class="step-title">2. 參與健康國小監廚</div>
+          <div class="step-desc">遵守廚房衛生與動線指引，理性觀察備餐環境、食材處理與配膳流程。</div>
+        </li>
+        <li>
+          <div class="step-title">3. 帶著檢查表返回民族國小</div>
+          <div class="step-desc">本次試菜需於完整參與監廚後進行，監廚結束後請帶著檢查表回到民族國小。</div>
+        </li>
+        <li>
+          <div class="step-title">4. 12:00 三樓教研室試菜</div>
+          <div class="step-desc">前往民族國小<strong>三樓教研室</strong>，與小朋友同時間用餐（請自備環保餐具，費用由家長會負擔）。</div>
+        </li>
+        <li>
+          <div class="step-title">5. 填寫試菜心得</div>
+          <div class="step-desc">可於現場掃描 QR Code，或直接點擊下方按鈕線上填寫回饋表，將實際體驗分享給無法到場的家長參考。</div>
+        </li>
+      </ol>
+      <div class="info-banner">
+        <strong>📍 三樓教研室現場指引：</strong><br />
+        「家長試吃回饋表」連同<strong>當日菜單</strong>，皆放置在<strong>進門右手邊</strong>，現場也可以直接掃描 QR Code 填寫喔！
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">✅ 出門前檢查清單</h2>
+      <ul class="checklist">
+        <li>
+          <label class="check-label">
+            <input type="checkbox" />
+            <span>已與當日監廚者確認集合時間與地點</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-label">
+            <input type="checkbox" />
+            <span>已帶妥<strong>自備環保餐具</strong>（碗、筷、湯匙）</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-label">
+            <input type="checkbox" />
+            <span>穿著輕便服裝、<strong>包鞋</strong>（避免拖鞋或涼鞋），長髮請先綁起</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-label">
+            <input type="checkbox" />
+            <span>不配戴易脫落飾品，進入廚房全程配合現場衛生與動線指引</span>
+          </label>
+        </li>
+      </ul>
+      <div class="notice-box">
+        <strong>臨時異動提醒：</strong>每日僅開放 1 位陪同者名額，若臨時有事不克參加，請盡早透過 LINE 通知家長會，方便將名額遞補給備取家長。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">🔗 常用表單（一鍵前往）</h2>
+      <div class="btn-group">
+        <a
+          class="btn btn-primary"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSexDIbffgt35Gc6zsvuWqCV_ED-emvCOy76iL7c15d30X-CaQ/viewform"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📝 填寫試菜心得（到校試吃回饋表）
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://docs.google.com/forms/d/e/1FAIpQLScsUJzzJqlQE7mxx0AEqBszCT3M3cdzYnyQELrD-cjdvxO9Zg/viewform"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          🍱 午餐口味回報表單
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">💬 常見問題（FAQ）</h2>
+      <details class="faq-item">
+        <summary>試菜地點在哪裡？現場有菜單嗎？</summary>
+        <p class="faq-answer">用餐地點在民族國小<strong>三樓教研室</strong>。進門右手邊放有「家長試吃回饋表」連同當日菜單，現場也可以直接掃描 QR Code 填寫回饋。</p>
+      </details>
+      <details class="faq-item">
+        <summary>試菜需要付費嗎？</summary>
+        <p class="faq-answer">不需要，監廚者與陪同者的試菜費用皆由民族國小家長會負擔。</p>
+      </details>
+      <details class="faq-item">
+        <summary>需要自己帶餐具嗎？</summary>
+        <p class="faq-answer">需要，請務必自備環保餐具（碗、筷或湯匙）。</p>
+      </details>
+      <details class="faq-item">
+        <summary>可以只參加試菜、不去監廚嗎？</summary>
+        <p class="faq-answer">不行喔！本次活動需完整參與監廚後，再帶著檢查表回到民族國小三樓教研室進行試菜，讓大家更完整了解營養午餐的製程與品質。</p>
+      </details>
+      <details class="faq-item">
+        <summary>若發現餐點問題或異物怎麼辦？</summary>
+        <p class="faq-answer">平時對餐點口味有建議可填寫上方「午餐口味回報表單」，照片可用 LINE 傳給家長會；若餐點中發現異物，請務必當場交給老師留存。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>臺北市松山區民族國小家長會</p>
+    <p>臺北市松山區民生東路四段 97 巷 7 號｜(02) 2712-4872</p>
+  </footer>
+</body>
+</html>
